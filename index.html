@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STATION-X</title>
+
+  <!-- 字体：IBM Plex Sans（正文）+ IBM Plex Mono（标题/装饰）+ Noto Sans SC（中文） -->
+  <!-- 【怎么换字体】去 fonts.google.com 找你喜欢的，替换下面的链接和 style.css 里的 --font-body -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 背景装饰（纯视觉，不影响功能） -->
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- 移动端菜单按钮 -->
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="site-layout">
+
+  <!-- ========== 侧边栏导航 ========== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <!-- 【改这里】换成你的网站名 -->
+      STATION-X
+    </div>
+
+    <!-- 
+      【导航链接】
+      data-page 对应下面 main 里的 section id
+      想加新页面？加一个 nav-link + 一个 section 就行
+    -->
+    <a class="nav-link active" href="#" data-page="home" onclick="switchPage('home', event)">
+      <span class="icon">◈</span>
+      <span data-zh="首页" data-en="Home">首页</span>
+    </a>
+    <a class="nav-link" href="#" data-page="blog" onclick="switchPage('blog', event)">
+      <span class="icon">✦</span>
+      <span data-zh="博客" data-en="Blog">博客</span>
+    </a>
+    <a class="nav-link" href="#" data-page="gallery" onclick="switchPage('gallery', event)">
+      <span class="icon">❋</span>
+      <span data-zh="画廊" data-en="Gallery">画廊</span>
+    </a>
+    <a class="nav-link" href="#" data-page="world" onclick="switchPage('world', event)">
+      <span class="icon">◎</span>
+      <span data-zh="世界观" data-en="Lore">世界观</span>
+    </a>
+    <a class="nav-link" href="#" data-page="ask" onclick="switchPage('ask', event)">
+      <span class="icon">✉</span>
+      <span data-zh="提问箱" data-en="Ask">提问箱</span>
+    </a>
+    <a class="nav-link" href="#" data-page="links" onclick="switchPage('links', event)">
+      <span class="icon">⟡</span>
+      <span data-zh="链接" data-en="Links">链接</span>
+    </a>
+
+    <div class="sidebar-footer">
+      <!-- 语言切换 -->
+      <div class="lang-switch" style="display:flex; gap:4px; justify-content:center;">
+        <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+        <span style="color:var(--border-light)">|</span>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="main-content">
+
+    <!-- ===== 首页 ===== -->
+    <section id="page-home" class="page-section animate-in">
+      <div class="profile-section">
+        <div class="profile-avatar">
+          <!-- 【改这里】换成你想要的emoji或者改成img标签 -->
+          👾
+        </div>
+        <div class="profile-name">
+          <!-- 【改这里】你的名字 -->
+          Your Name
+        </div>
+        <div class="profile-tagline">
+          <!-- 【改这里】一句话介绍 -->
+          <span data-zh="一个以为自己是外星人的存在" data-en="An entity who believes it fell to Earth">一个以为自己是外星人的存在</span>
+        </div>
+
+        <!-- 状态栏装饰 -->
+        <div class="status-bar">
+          <span><span class="status-dot"></span>
+            <span data-zh="在线" data-en="ONLINE">在线</span>
+          </span>
+          <span>
+            <span data-zh="空间站轨道正常" data-en="STATION ORBIT NOMINAL">空间站轨道正常</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="profile-bio card">
+        <div class="card-title" style="font-family:var(--font-mono); color:var(--accent); font-size:14px;">
+          // <span data-zh="关于我" data-en="ABOUT ME">关于我</span>
+        </div>
+        <div class="card-body">
+          <!-- 
+            【改这里】写你的自我介绍 
+            直接写HTML，<p>是段落，<br>是换行
+            或者你可以之后改成从markdown文件加载
+          -->
+          <p data-zh="在这里写你的自我介绍。" data-en="Write your introduction here.">
+            在这里写你的自我介绍。
+          </p>
+          <p data-zh="可以写好几段。" data-en="You can have multiple paragraphs.">
+            可以写好几段。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 博客 ===== -->
+    <section id="page-blog" class="page-section" style="display:none;">
+      <div class="page-title">
+        <span class="accent">//</span> <span data-zh="博客" data-en="Blog">博客</span>
+      </div>
+
+      <!-- 
+        博客帖子在这里。每篇帖子是一个 card。
+        
+        【怎么加新帖子】复制下面的 article.card 块，改内容就行。
+        最新的放最上面。
+        
+        图片：<img src="posts/media/你的图片.jpg" alt="描述">
+        动图：<img src="posts/media/你的动图.gif" alt="描述">（gif直接用img就会动）
+        视频：<iframe width="100%" height="400" src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+        B站视频：<iframe width="100%" height="400" src="//player.bilibili.com/player.html?bvid=BV号" frameborder="0" allowfullscreen></iframe>
+      -->
+
+      <article class="card">
+        <div class="card-title">第一篇帖子的标题</div>
+        <div class="card-meta">2026-03-24 · <span class="tag">标签1</span><span class="tag">标签2</span></div>
+        <div class="card-body">
+          <p>在这里写帖子内容。</p>
+          <p>支持图片、动图、嵌入视频。</p>
+          <!-- 图片示例（取消注释并改路径）: -->
+          <!-- <img src="posts/media/example.jpg" alt="示例图片" style="border-radius:6px; margin:12px 0;"> -->
+          <!-- 动图示例: -->
+          <!-- <img src="posts/media/example.gif" alt="示例动图" style="border-radius:6px; margin:12px 0;"> -->
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-title">示例帖子：嵌入视频</div>
+        <div class="card-meta">2026-03-23 · <span class="tag">示例</span></div>
+        <div class="card-body">
+          <p>下面是一个嵌入视频的示例（取消注释即可）：</p>
+          <!-- <iframe width="100%" height="360" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen style="border-radius:6px; margin:12px 0;"></iframe> -->
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== 画廊 ===== -->
+    <section id="page-gallery" class="page-section" style="display:none;">
+      <div class="page-title">
+        <span class="accent">//</span> <span data-zh="画廊" data-en="Gallery">画廊</span>
+      </div>
+
+      <!-- 文件夹切换按钮 -->
+      <div class="gallery-folders">
+        <!-- 【改这里】改文件夹名，data-folder 对应下面的 gallery-folder id -->
+        <button class="folder-btn active" data-folder="for-friends" onclick="switchFolder(this)">
+          <span data-zh="给朋友的" data-en="For Friends">给朋友的</span>
+        </button>
+        <button class="folder-btn" data-folder="oc" onclick="switchFolder(this)">
+          <span data-zh="OC" data-en="OC">OC</span>
+        </button>
+        <!-- 想加新文件夹？复制一个 button + 下面加一个 gallery-folder div -->
+      </div>
+
+      <!-- 文件夹内容 -->
+      <div class="gallery-folder" id="folder-for-friends">
+        <div class="gallery-grid">
+          <!-- 
+            【怎么加画】
+            1. 把图片文件放到 gallery/for-friends/ 目录
+            2. 复制下面的 gallery-item 块
+            3. 改 src 路径和标题
+          -->
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <!-- 改成你的图片路径 -->
+            <img src="https://placehold.co/400x400/172035/5ce0d2?text=Art+1" alt="示例画1">
+            <div class="gallery-item-info">
+              <div class="gallery-item-title">示例画作 1</div>
+            </div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://placehold.co/400x400/172035/5ce0d2?text=Art+2" alt="示例画2">
+            <div class="gallery-item-info">
+              <div class="gallery-item-title">示例画作 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-folder" id="folder-oc" style="display:none;">
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(this)">
+            <img src="https://placehold.co/400x400/172035/e0a85c?text=OC+1" alt="OC示例">
+            <div class="gallery-item-info">
+              <div class="gallery-item-title">OC 示例</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 世界观 ===== -->
+    <section id="page-world" class="page-section" style="display:none;">
+      <div class="page-title">
+        <span class="accent">//</span> <span data-zh="世界观" data-en="Lore">世界观</span>
+      </div>
+
+      <!-- 
+        跟博客一样的结构，一个card一篇文档。
+        用tag分类（设定、角色、地理 等）
+      -->
+
+      <article class="card">
+        <div class="card-title">世界观概述</div>
+        <div class="card-meta"><span class="tag">设定</span></div>
+        <div class="card-body">
+          <p>在这里写你的世界观设定。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-title">角色档案：???</div>
+        <div class="card-meta"><span class="tag">角色</span></div>
+        <div class="card-body">
+          <p>角色设定写在这里。也可以放图片。</p>
+          <!-- <img src="gallery/oc/character.png" alt="角色图" style="max-width:300px; border-radius:6px; margin:12px 0;"> -->
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== 提问箱 ===== -->
+    <section id="page-ask" class="page-section" style="display:none;">
+      <div class="page-title">
+        <span class="accent">//</span> <span data-zh="提问箱" data-en="Ask Me">提问箱</span>
+      </div>
+
+      <!-- 
+        提问表单 — 最简单的方案：Google Form嵌入
+        
+        【怎么设置】
+        1. 去 Google Forms 创建一个表单，只要一个"你的问题"字段
+        2. 点"发送" → 嵌入HTML → 复制iframe代码
+        3. 替换下面的 iframe
+        
+        或者你可以用 formspree.io（免费50次/月）：
+        把 form action 改成 https://formspree.io/f/你的ID
+      -->
+
+      <div class="ask-form">
+        <div class="card" style="border-style: dashed;">
+          <p style="color:var(--text-dim); font-size:14px; margin-bottom:12px;">
+            <span data-zh="有什么想问的？" data-en="Got a question?">有什么想问的？</span>
+          </p>
+          <!-- 简易表单 — 提交到 formspree 或 Google Form -->
+          <!-- 取消注释下面的 form 并填入你的 formspree ID: -->
+          <!--
+          <form action="https://formspree.io/f/YOUR_ID" method="POST">
+            <textarea class="textarea" name="message" placeholder="写下你的问题..." rows="3"></textarea>
+            <button type="submit" class="btn btn-primary">提交 / Submit</button>
+          </form>
+          -->
+          <p style="color:var(--text-dim); font-size:13px;">
+            <span data-zh="（提问功能设置中，请稍候…）" data-en="(Ask feature coming soon...)">（提问功能设置中，请稍候…）</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 
+        已回复的Q&A放这里。
+        每回复一个问题就手动加一个 card。
+      -->
+      <h3 style="font-family:var(--font-mono); color:var(--accent-dim); font-size:14px; margin-bottom:14px;">
+        // <span data-zh="已回复" data-en="Answered">已回复</span>
+      </h3>
+
+      <div class="card qa-item">
+        <div class="qa-question">这是一个示例问题？</div>
+        <div class="qa-answer">这是示例回答。</div>
+      </div>
+    </section>
+
+    <!-- ===== 链接 ===== -->
+    <section id="page-links" class="page-section" style="display:none;">
+      <div class="page-title">
+        <span class="accent">//</span> <span data-zh="链接" data-en="Links">链接</span>
+      </div>
+
+      <div class="link-list">
+        <!-- 
+          【怎么加链接】
+          复制一个 a.link-item，改 href、icon、名字和描述
+        -->
+        <a class="link-item" href="https://space.bilibili.com/你的UID" target="_blank">
+          <div class="link-icon">▶</div>
+          <div>
+            <div class="link-name">Bilibili</div>
+            <div class="link-desc" data-zh="我的B站主页" data-en="My Bilibili page">我的B站主页</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://store.steampowered.com/你的ID" target="_blank">
+          <div class="link-icon">🎮</div>
+          <div>
+            <div class="link-name">Steam</div>
+            <div class="link-desc" data-zh="Steam主页" data-en="Steam profile">Steam主页</div>
+          </div>
+        </a>
+
+        <a class="link-item" href="#" target="_blank">
+          <div class="link-icon">♫</div>
+          <div>
+            <div class="link-name">Music</div>
+            <div class="link-desc" data-zh="网易云/Spotify" data-en="Music profile">网易云/Spotify</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Lightbox（画廊大图查看用） -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- JS 交互逻辑 -->
+<script src="script.js"></script>
+
+</body>
+</html>
